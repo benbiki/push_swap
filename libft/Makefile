@@ -2,12 +2,14 @@
 NAME = libft.a
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -Ift_printf -Iget_next_line
+CFLAGS = -Wall -Wextra -Werror
+CPPFLAGS = -I. -Ift_printf/include -Iget_next_line
+
 AR = ar
 ARFLAGS = rcs
 
 HEADERS = libft.h \
-          ft_printf/ft_printf.h \
+          ft_printf/include/ft_printf.h \
           get_next_line/get_next_line_bonus.h
 
 CHARACTER = character/ft_isalnum.c \
@@ -59,11 +61,11 @@ LINKED_LIST = linked_list/ft_lstadd_back.c \
               linked_list/ft_lstnew.c \
               linked_list/ft_lstsize.c
 
-FT_PRINTF = ft_printf/ft_printf.c \
-            ft_printf/ft_printf_char.c \
-            ft_printf/ft_printf_format.c \
-            ft_printf/ft_printf_hex.c \
-            ft_printf/ft_printf_nbr.c
+FT_PRINTF = ft_printf/src/ft_printf.c \
+            ft_printf/src/character/ft_printf_char.c \
+            ft_printf/src/format/ft_printf_format.c \
+            ft_printf/src/hexadecimal/ft_printf_hex.c \
+            ft_printf/src/number/ft_printf_nbr.c
 
 GET_NEXT_LINE = get_next_line/get_next_line_bonus.c \
                 get_next_line/get_next_line_utils_bonus.c
@@ -79,7 +81,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 
-$(OBJS): $(HEADERS)
+%.o: %.c $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
