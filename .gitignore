@@ -1,0 +1,11 @@
+*.o
+*.a
+*.out
+
+/push_swap
+/checker
+/checker_linux
+
+.DS_Store
+core
+core.*
