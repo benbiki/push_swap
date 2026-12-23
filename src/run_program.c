@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 21:08:45 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 03:38:34 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/23 06:04:35 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ int	run_program(int ac, char **av)
 		return (error(&head));
 	assign_indices(&a);
 	// print_stack(&a, "BEFORE A"); //! befor sorting
+	if (sort_type == ADAPTIVE)
+		sort_type = get_adaptive_strategy(&a);
 	if (execute_strategy(&a, &b, sort_type) == -1)
 	{
 		free_stacks(&a, &b);
@@ -73,7 +75,7 @@ int	run_program(int ac, char **av)
 	// print_stack(&a, "A"); //! after sorting
 	// print_stack(&b, "B");
 	if (benchmark.bench_enabled)
-    	print_benchmark(&a, sort_type);
+		print_benchmark(&a, sort_type);
 	free_stacks(&a, &b);
 	return (0);
 }

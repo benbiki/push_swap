@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 04:01:12 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/23 06:24:20 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_bench
 	int				rrr;
 	double			disorder;
 	bool			bench_enabled;
+	bool			count_enabled;
 }					t_bench;
 
 typedef struct s_node
@@ -68,6 +69,9 @@ typedef struct s_stacks
 //! main
 int					run_program(int ac, char **av);
 
+// ! Adaptive
+
+int					get_adaptive_strategy(t_stack *a);
 // !Benchmark
 // test and show >>   ./push_swap --simple --bench 3 1 2 > operations.txt 2> benchmark.txt
 int					count_operations(t_stack *a);
