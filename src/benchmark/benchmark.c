@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 03:15:35 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 23:01:06 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/24 07:26:22 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,19 +48,19 @@ static void	print_operation(char *name, int count)
 static void	print_operations(t_bench *bench)
 {
 	ft_putstr_fd("[bench] ", 2);
-	print_operation("sa", bench->sa);
-	print_operation("sb", bench->sb);
-	print_operation("ss", bench->ss);
-	print_operation("pa", bench->pa);
-	print_operation("pb", bench->pb);
+	print_operation(" sa", bench->sa);
+	print_operation(" sb", bench->sb);
+	print_operation(" ss", bench->ss);
+	print_operation(" pa", bench->pa);
+	print_operation(" pb", bench->pb);
 	ft_putchar_fd('\n', 2);
 	ft_putstr_fd("[bench] ", 2);
-	print_operation("ra", bench->ra);
-	print_operation("rb", bench->rb);
-	print_operation("rr", bench->rr);
-	print_operation("rra", bench->rra);
-	print_operation("rrb", bench->rrb);
-	print_operation("rrr", bench->rrr);
+	print_operation(" ra", bench->ra);
+	print_operation(" rb", bench->rb);
+	print_operation(" rr", bench->rr);
+	print_operation(" rra", bench->rra);
+	print_operation(" rrb", bench->rrb);
+	print_operation(" rrr", bench->rrr);
 	ft_putchar_fd('\n', 2);
 }
 

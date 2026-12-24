@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:44:50 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 01:24:44 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/24 06:35:06 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,14 +30,14 @@ static void	reverse_rotate_stack(t_stack *stack)
 void	rra(t_stack *a)
 {
 	reverse_rotate_stack(a);
-	write(1, "rra\n", 4);
+	print_op(a, "rra");
 	a->bench->rra++;
 }
 
 void	rrb(t_stack *b)
 {
 	reverse_rotate_stack(b);
-	write(1, "rrb\n", 4);
+	print_op(b, "rrb");
 	b->bench->rrb++;
 }
 
@@ -45,7 +45,6 @@ void	rrr(t_stack *a, t_stack *b)
 {
 	reverse_rotate_stack(a);
 	reverse_rotate_stack(b);
-	write(1, "rrr\n", 4);
+	print_op(a, "rrr");
 	a->bench->rrr++;
 }
-

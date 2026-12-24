@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:02:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/23 06:24:20 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/24 07:11:06 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,14 @@ typedef struct s_stacks
 	t_stack			*b;
 }					t_stacks;
 
+typedef struct s_options
+{
+	int				sort_type;
+	int				start;
+	bool			bench_enabled;
+	bool			strategy_set;
+}					t_options;
+
 //! main
 int					run_program(int ac, char **av);
 
@@ -73,7 +81,9 @@ int					run_program(int ac, char **av);
 
 int					get_adaptive_strategy(t_stack *a);
 // !Benchmark
-// test and show >>   ./push_swap --simple --bench 3 1 2 > operations.txt 2> benchmark.txt
+// test and show >>   ./push_swap --simple --bench
+// 3 1 2 > operations.txt 2> benchmark.txt
+
 int					count_operations(t_stack *a);
 double				calculate_disorder(t_stack *a);
 void				print_benchmark(t_stack *a, int sort_type);
@@ -99,6 +109,8 @@ int					medium_sort(t_stack *a, t_stack *b);
 void				radix_sort(t_stack *a, t_stack *b);
 
 //! operasion
+
+void				print_op(t_stack *a, char *str);
 
 void				sa(t_stack *a);
 void				sb(t_stack *b);
@@ -130,12 +142,12 @@ void				add_node(t_node **head, t_node *new_node);
 int					error(t_node **head);
 
 //! strategy
-int					parse_options(int ac, char **av, int *sort_type,
-						bool *bench, int *start, bool *strategy_set);
-int					parse_strategy(char **av, int *sort_type, int *start,
-						bool *strategy_set);
+int					parse_options(int ac, char **av, t_options *options);
+// int					parse_strategy(char **av, int *sort_type, int *start,
+// 						bool *strategy_set);
+int					parse_strategy(char **av, t_options *options);
 int					parse_bench(char **av, bool *bench, int *start);
 int					parse_input(int ac, char **av, t_node **head,
-						int *sort_type, bool *bench);
+						t_options *options);
 
 #endif

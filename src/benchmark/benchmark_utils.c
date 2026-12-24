@@ -6,11 +6,17 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 01:45:43 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 03:15:58 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/23 06:51:48 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	print_op(t_stack *a, char *str)
+{
+	if (!a->bench->count_enabled)
+		ft_printf("%s\n", str);
+}
 
 int	count_operations(t_stack *a)
 {
@@ -58,5 +64,3 @@ double	calculate_disorder(t_stack *a)
 	total_pairs = ((double)a->size * (a->size - 1)) / 2;
 	return ((inversions / total_pairs) * 100);
 }
-
-

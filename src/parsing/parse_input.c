@@ -12,18 +12,15 @@
 
 #include "push_swap.h"
 
-int	parse_input(int ac, char **av, t_node **head, int *sort_type, bool *bench)
+int	parse_input(int ac, char **av, t_node **head, t_options *options)
 {
-	int		start;
-	bool	strategy_set;
-
-	start = 1;
-	strategy_set = false;
-	*sort_type = ADAPTIVE;
-	*bench = false;
-	if (parse_options(ac, av, sort_type, bench, &start, &strategy_set) == -1)
+	options->start = 1;
+	options->strategy_set = false;
+	options->sort_type = ADAPTIVE;
+	options->bench_enabled = false;
+	if (parse_options(ac, av, options) == -1)
 		return (-1);
-	if (start >= ac)
+	if (options->start >= ac)
 		return (error(head));
-	return (parse_numbers(ac, av, head, start));
+	return (parse_numbers(ac, av, head, options->start));
 }

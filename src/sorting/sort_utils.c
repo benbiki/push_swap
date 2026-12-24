@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 01:44:53 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/20 01:45:30 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/24 06:35:39 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 void	assign_indices(t_stack *a)
 {
-	t_node *current;
-	t_node *compare;
+	t_node	*current;
+	t_node	*compare;
 
 	current = a->top;
 	while (current)
@@ -26,7 +26,6 @@ void	assign_indices(t_stack *a)
 		{
 			if (current->value > compare->value)
 				current->index++;
-
 			compare = compare->next;
 		}
 		current = current->next;

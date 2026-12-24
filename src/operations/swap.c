@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 15:44:56 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/22 01:26:10 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/24 06:35:26 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,14 @@ static void	swap_stack(t_stack *stack)
 void	sa(t_stack *a)
 {
 	swap_stack(a);
-	write(1, "sa\n", 3);
+	print_op(a, "sa");
 	a->bench->sa++;
 }
 
 void	sb(t_stack *b)
 {
 	swap_stack(b);
-	write(1, "sb\n", 3);
+	print_op(b, "sb");
 	b->bench->sb++;
 }
 
@@ -50,6 +50,6 @@ void	ss(t_stack *a, t_stack *b)
 {
 	swap_stack(a);
 	swap_stack(b);
-	write(1, "ss\n", 3);
+	print_op(a, "ss");
 	a->bench->ss++;
 }

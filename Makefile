@@ -55,6 +55,9 @@ fclean:
 	rm -f $(OBJS) $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
-re: fclean all
+re: fclean all clean
 
-.PHONY: all clean fclean re libft
+norm:
+	norminette
+
+.PHONY: all clean fclean re libft norm
