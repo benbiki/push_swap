@@ -6,7 +6,7 @@
 /*   By: benbiki <benbiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 21:08:45 by benbiki           #+#    #+#             */
-/*   Updated: 2026/12/24 07:42:32 by benbiki          ###   ########.fr       */
+/*   Updated: 2026/12/25 05:02:21 by benbiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,10 @@
 // 	}
 // 	printf("NULL\n");
 // }
+// print_stack(&a, "BEFORE A"); //! befor sorting
+
+// print_stack(&a, "A"); //! after sorting
+// print_stack(&b, "B");
 
 static int	execute_strategy(t_stack *a, t_stack *b, int *sort_type)
 {
@@ -77,7 +81,3 @@ int	run_program(int ac, char **av)
 	free_stacks(&a, &b);
 	return (0);
 }
-// print_stack(&a, "BEFORE A"); //! befor sorting
-
-// print_stack(&a, "A"); //! after sorting
-// print_stack(&b, "B");

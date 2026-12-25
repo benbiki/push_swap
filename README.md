@@ -1,28 +1,25 @@
 # Push_swap
 
-*This project has been created as part of the 1337 / 42 curriculum by benbiki.*
+*This project was created as part of the 1337 / 42 curriculum by benbiki.*
 
 ## Description
 
 **Push_swap** is a sorting algorithm project written in C.
 
-The goal is to sort a stack of integers using a restricted set of operations and two stacks, while minimizing the total number of operations.
+The objective is to sort a list of integers using two stacks and a restricted set of operations, while minimizing the total number of operations.
 
-The project explores sorting algorithms, data structures, algorithmic complexity, disorder measurement, and performance optimization.
+The project focuses on algorithm design, data structures, input validation, memory management, algorithmic complexity, and performance optimization.
 
-## Project Objectives
+## Project Structure
 
-- Implement and manipulate two stacks.
-- Understand sorting algorithms and their trade-offs.
-- Manage memory using dynamic allocation.
-- Parse and validate command-line arguments.
-- Handle integer boundaries and duplicate values.
-- Measure sorting performance.
-- Develop an adaptive sorting strategy.
+The project consists of two programs:
+
+- **`push_swap`**: Generates a sequence of operations to sort the input stack.
+- **`checker`**: Reads operations from standard input, executes them, and verifies whether the stacks are correctly sorted.
 
 ## Data Structures
 
-The project uses doubly linked lists to represent the two stacks.
+The two stacks are implemented using doubly linked lists.
 
 Each node stores:
 - An integer value.
@@ -37,15 +34,15 @@ Each stack maintains:
 
 ## Stack Operations
 
-The project implements the 11 standard Push_swap operations:
+The project implements the 11 standard operations:
 
 | Operation | Description |
 |---|---|
 | `sa` | Swap the first two elements of Stack A |
 | `sb` | Swap the first two elements of Stack B |
-| `ss` | Execute `sa` and `sb` simultaneously |
-| `pa` | Push the top element of B onto A |
-| `pb` | Push the top element of A onto B |
+| `ss` | Swap the first two elements of both stacks |
+| `pa` | Push the top element of Stack B onto Stack A |
+| `pb` | Push the top element of Stack A onto Stack B |
 | `ra` | Rotate Stack A upward |
 | `rb` | Rotate Stack B upward |
 | `rr` | Rotate both stacks upward |
@@ -55,65 +52,66 @@ The project implements the 11 standard Push_swap operations:
 
 ## Sorting Strategies
 
-The project provides four sorting strategies.
+Four sorting strategies are available.
 
 ### 1. Simple — O(n²)
 
-A simple sorting strategy based on repeatedly finding and moving the minimum element.
+A selection-based strategy that repeatedly finds the minimum element and moves it to its correct position.
 
 ### 2. Medium — O(n√n)
 
-A chunk-based strategy that divides indexed values into groups to improve sorting performance.
+A chunk-based strategy that divides indexed values into groups to improve sorting efficiency.
 
-### 3. Complex — Radix Sort
+### 3. Complex — O(n log n)
 
-An index-based Radix Sort implementation using bitwise operations to distribute and retrieve elements between the two stacks.
-
-Its operation complexity is approximately O(n log n) for the indexed input size.
+An index-based Radix Sort implementation using bitwise operations to distribute elements between the two stacks.
 
 ### 4. Adaptive — Custom Strategy
 
-An adaptive strategy that measures the initial disorder of Stack A and selects a sorting strategy accordingly.
+The adaptive strategy measures the initial disorder of Stack A and automatically selects the appropriate sorting algorithm.
 
-The objective is to avoid using an unnecessarily expensive algorithm when the input is already partially sorted.
+The selection is based on the following thresholds:
+
+| Disorder | Selected Strategy |
+|---|---|
+| Below 20% | Simple |
+| From 20% to below 50% | Medium |
+| 50% or above | Complex |
+
+Adaptive is the default strategy when no strategy option is specified.
 
 ## Disorder Calculation
 
 Disorder is measured using inversions.
 
-An inversion is a pair of elements that are in the wrong relative order.
+An inversion is a pair of elements that appear in the wrong relative order.
 
-The disorder measurement is based on the number of inversions compared with the total number of possible pairs.
+The disorder percentage is calculated by comparing the number of inversions with the total number of possible pairs.
 
-This measurement helps the adaptive strategy evaluate the initial arrangement before selecting an algorithm.
+This measurement allows the adaptive strategy to evaluate the initial arrangement before sorting.
 
 ## Benchmark System
 
-The `--bench` option provides performance information about the sorting process.
+The `--bench` option displays performance information about the sorting process, including:
 
-It is designed to help evaluate:
 - Selected sorting strategy.
-- Initial disorder.
-- Number of operations.
-- Sorting performance.
+- Initial disorder percentage.
+- Total number of operations.
+- Operation statistics.
 
-Benchmark information is separated from the standard operation output.
+Benchmark information is displayed separately from the sorting instructions.
 
 ## Command-Line Options
 
-The program supports the following strategy options:
-
 | Option | Description |
 |---|---|
-| `--simple` | Select Simple strategy |
-| `--medium` | Select Medium strategy |
-| `--complex` | Select Complex strategy |
-| `--adaptive` | Select Adaptive strategy |
+| `--simple` | Select the Simple strategy |
+| `--medium` | Select the Medium strategy |
+| `--complex` | Select the Complex strategy |
+| `--adaptive` | Select the Adaptive strategy |
 | `--bench` | Display benchmark information |
 
-The Adaptive strategy is selected by default when no strategy is explicitly specified.
-
-### Examples
+### Usage Examples
 
 ```bash
 ./push_swap 4 2 8 1
@@ -131,21 +129,29 @@ The Adaptive strategy is selected by default when no strategy is explicitly spec
 
 ## Bonus — Checker
 
-The bonus checker reads instructions from standard input and applies them to the initial stacks.
+The bonus program, `checker`, reads instructions from standard input and applies them to the initial stacks.
 
-It verifies the final state:
+After receiving all instructions, it checks the final stack configuration:
 
-- `OK`: Stack A is sorted in ascending order and Stack B is empty.
-- `KO`: The final stack configuration is incorrect.
-- `Error`: An invalid instruction or invalid input is detected.
+- **OK**: Stack A is sorted in ascending order and Stack B is empty.
+- **KO**: The final stack configuration is not correctly sorted.
+- **Error**: Invalid input or an invalid instruction is detected.
 
 ### Checker Usage
+
+First, compile the bonus:
+
+```bash
+make bonus
+```
+
+Then run:
 
 ```bash
 ./push_swap 4 2 8 1 | ./checker 4 2 8 1
 ```
 
-The checker evaluates the operations generated by Push_swap.
+The checker validates the operations generated by `push_swap`.
 
 ## Compilation
 
@@ -161,29 +167,31 @@ Compile the bonus checker:
 make bonus
 ```
 
-Available Makefile rules:
+### Makefile Rules
 
 | Command | Description |
 |---|---|
-| `make` | Compile Push_swap |
-| `make bonus` | Compile the bonus checker |
+| `make` | Compile `push_swap` |
+| `make bonus` | Compile `checker` |
 | `make clean` | Remove object files |
-| `make fclean` | Remove generated files |
-| `make re` | Rebuild the project |
+| `make fclean` | Remove object files and executables |
+| `make re` | Rebuild the mandatory program |
 
 ## Testing
 
-The project can be tested using:
+The project has been tested with:
 
-- Valid and invalid arguments.
+- Valid and invalid command-line arguments.
 - Duplicate values.
 - Integer boundary values.
+- Empty and whitespace-only arguments.
 - Already sorted inputs.
 - Random input sequences.
 - Different disorder levels.
-- Performance comparisons between sorting strategies.
-- Checker validation.
-- Memory leak detection.
+- All four sorting strategies.
+- Checker instruction validation.
+- Performance comparisons.
+- Memory leak detection using Valgrind.
 
 ## Technologies
 
@@ -195,19 +203,6 @@ The project can be tested using:
 - Sorting Algorithms
 - Bitwise Operations
 - Dynamic Memory Management
-
-## Learning Objectives
-
-Through this project, I developed my understanding of:
-
-- Data structures and linked lists.
-- Sorting algorithms and complexity.
-- Algorithm optimization.
-- Stack operations.
-- Bitwise manipulation.
-- Parsing and input validation.
-- Memory management.
-- Benchmarking and performance analysis.
 
 ## Author
 

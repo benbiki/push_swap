@@ -8,6 +8,19 @@ CPPFLAGS = -I. -Ift_printf/include -Iget_next_line
 AR = ar
 ARFLAGS = rcs
 
+RESET  = \033[0m
+BOLD   = \033[1m
+CYAN   = \033[36m
+GREEN  = \033[32m
+YELLOW = \033[33m
+RED    = \033[31m
+BLUE   = \033[34m
+
+TAG_CC     = $(BOLD)$(CYAN)
+TAG_AR     = $(BOLD)$(BLUE)
+TAG_CLEAN  = $(BOLD)$(YELLOW)
+TAG_FCLEAN = $(BOLD)$(RED)
+
 HEADERS = libft.h \
           ft_printf/include/ft_printf.h \
           get_next_line/get_next_line_bonus.h
@@ -79,17 +92,22 @@ OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
+	@printf "$(TAG_AR)[AR]$(RESET) Creating $(NAME)\n"
+	@$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 
 %.o: %.c $(HEADERS)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+	@printf "$(TAG_CC)[CC]$(RESET) Compiling %s\n" "$<"
+	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	@rm -f $(OBJS)
+	@printf "$(TAG_CLEAN)[CLEAN]$(RESET) Removing object files\n"
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
+	@printf "$(TAG_FCLEAN)[FCLEAN]$(RESET) Removing $(NAME)\n"
 
-re: fclean all
+re: fclean
+	@$(MAKE) --no-print-directory all
 
 .PHONY: all clean fclean re
